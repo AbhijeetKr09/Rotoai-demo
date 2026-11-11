@@ -3,19 +3,20 @@ import Link from "next/link";
 type ButtonProps = {
   href?: string;
   children: React.ReactNode;
-  variant?: "primary" | "secondary" | "light" | "outline" | "ghost";
+  variant?: "primary" | "secondary" | "light" | "outline" | "ghost" | "outlineDark";
   arrow?: boolean;
   className?: string;
 };
 
 const variants: Record<string, string> = {
-  primary: "bg-magenta-600 text-white hover:bg-magenta-500 shadow-glow",
+  primary: "bg-magenta-600 text-white hover:bg-magenta-700",
   secondary: "bg-navy-800 text-white hover:bg-navy-900",
   light: "bg-white text-navy-900 hover:bg-mist-100",
   outline:
-    "border border-white/30 bg-white/5 text-white backdrop-blur hover:bg-white/15",
+    "border border-white/40 text-white hover:bg-white/10",
+  outlineDark: "border border-navy-900/30 text-navy-900 hover:bg-mist-100",
   ghost:
-    "bg-white/10 text-navy-900 border border-navy-900/15 hover:bg-white/60 backdrop-blur",
+    "bg-white text-navy-900 border border-navy-900/15 hover:bg-mist-100",
 };
 
 export default function Button({
@@ -28,12 +29,13 @@ export default function Button({
   return (
     <Link
       href={href}
-      className={`group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition-all duration-200 ${variants[variant]} ${className}`}
+      className={`group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-magenta-500 ${variants[variant]} ${className}`}
     >
       {children}
       {arrow && (
         <svg
-          className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+          className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none"
+          aria-hidden
           viewBox="0 0 20 20"
           fill="none"
         >
