@@ -5,7 +5,7 @@ import { caseStudyArt, photos } from "@/lib/media";
 
 export const metadata: Metadata = {
   title: "Case Studies",
-  description: "Selected RotoAI engineering projects in condition monitoring, FEA, CFD and vibration analysis.",
+  description: "Selected RotoAI engineering projects in condition monitoring, FEA, CFD and rotordynamics.",
 };
 
 export default function CaseStudies() {

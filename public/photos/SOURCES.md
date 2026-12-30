@@ -9,7 +9,7 @@ They are NOT RotoAI hardware, software or projects, so never caption them as Rot
 | control-panel.jpg | https://unsplash.com/photos/_XDK4naBbgw | Homa Appliances | DAQ, setup |
 | control-room.jpg | https://unsplash.com/photos/h-g51nVu9U4 | Tetiana Sapon | Setup |
 | factory-interior.jpg | https://unsplash.com/photos/SLIFI67jv5k | Ant Rozetsky | Case studies |
-| turbine-closeup.jpg | https://unsplash.com/photos/close-up-of-a-jet-engines-intricate-turbine-eeCmlu95MmI | @snailumm | Home hero, vibration analysis |
+| turbine-closeup.jpg | https://unsplash.com/photos/close-up-of-a-jet-engines-intricate-turbine-eeCmlu95MmI | @snailumm | Home hero, rotordynamics |
 | jet-engine.jpg | https://unsplash.com/photos/black-and-white-airliner-turbine-yqeXLR81Uj0 | @luka_pilot | Industry: aerospace |
 | refinery.jpg | https://unsplash.com/photos/industrial-refinery-with-storage-tanks-Wb4vcBqyGT8 | @mirrors_are_more_fun | Industry: oil and gas |
 | power-plant.jpg | https://unsplash.com/photos/power-plant-illuminated-at-night-bv2pvCGMtzg | @publicpowerorg | Industry: power, CTA |
@@ -19,7 +19,7 @@ They are NOT RotoAI hardware, software or projects, so never caption them as Rot
 | circuit-board.jpg | https://unsplash.com/photos/close-up-of-dark-blue-circuit-board-pfR18JNEMv8 | @vishnumaiea | DAQ |
 | cad-workstation.jpg | https://unsplash.com/photos/black-flat-screen-computer-monitor-83udtzyaTS4 | @thisisengineering | Design and simulation |
 | pump-skid.jpg | https://unsplash.com/photos/gray-commercial-machine-XUEdfpPIhXg | @spacexuan | Predictive maintenance |
-| turbine-bw.jpg | https://unsplash.com/photos/a-black-and-white-photo-of-a-turbine-W9U0TG4ruvw | @abl2fly | Vibration analysis |
+| turbine-bw.jpg | https://unsplash.com/photos/a-black-and-white-photo-of-a-turbine-W9U0TG4ruvw | @abl2fly | Rotordynamics |
 | engineer-lab.jpg | https://unsplash.com/photos/woman-in-white-long-sleeve-shirt-using-black-laptop-computer-ZPeXrWxOjRQ | @thisisengineering | Digital twin, About |
 | engineers-site.jpg | https://unsplash.com/photos/man-in-black-jacket-wearing-yellow-hard-hat-vEoMKBdUIzs | @thisisengineering | Testing and training |
 | laptop-dashboard.jpg | https://unsplash.com/photos/black-laptop-computer-on-table-q9yJE97A44Q | @thisisengineering | RotoAI Vision |

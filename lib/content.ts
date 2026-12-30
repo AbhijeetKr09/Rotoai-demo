@@ -76,13 +76,13 @@ export const services: Service[] = [
       },
       {
         heading: "Also available",
-        items: ["Vibration analysis", "Benchmarking", "Design validation and optimisation"],
+        items: ["Rotordynamic analysis", "Vibration analysis", "Benchmarking", "Design validation and optimisation"],
       },
     ],
     enquiryValue: "Engineering Simulation",
   },
   {
-    slug: "vibration-analysis",
+    slug: "rotordynamic-vibration-analysis",
     title: "Vibration Analysis",
     short: "Rotor-bearing models, critical speeds and vibration diagnosis.",
     intro:
@@ -372,8 +372,8 @@ export const caseStudies: CaseStudy[] = [
     slug: "pump-vibration-analysis",
     sector: "Pumps and turbomachinery",
     title: "Pump Vibration Analysis",
-    focus: "Vibration analysis of rotating pump systems and their stability under real operating conditions.",
-    method: "Vibration analysis",
+    focus: "Rotordynamic analysis of the vibration and stability of rotating pump systems under real operating conditions.",
+    method: "Rotordynamics",
     areas: ["Critical speed", "Vibration characteristics", "System stability", "Mechanical failure risk"],
     overview: "Vibration analysis of rotating pump systems under operating conditions.",
     challenge: "Critical speeds and stability limits determine whether a pump can run safely across its operating range.",
@@ -465,5 +465,5 @@ export const feedbackCategories = [
 export const serviceProjects: Record<string, string[]> = {
   "predictive-maintenance": ["pump-line-condition-monitoring", "pump-vibration-analysis"],
   "engineering-design-simulation": ["needle-tissue-interaction", "rotating-components-optimisation", "hvac-airflow-simulation"],
-  "vibration-analysis": ["pump-vibration-analysis", "pump-line-condition-monitoring"],
+  "rotordynamic-vibration-analysis": ["pump-vibration-analysis", "pump-line-condition-monitoring"],
 };

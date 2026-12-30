@@ -30,7 +30,7 @@ export default function About() {
               A machine-learning model is only as good as the data and assumptions behind it. We pair it with physics-based models, engineering simulation and measurements from our own DAQ, so every result can be traced back to how the machine actually works. That makes the output easier to trust when a maintenance or design decision rests on it.
             </p>
             <ul className="mt-8 space-y-4">
-              {["DAQ hardware and software built in-house", "Simulation work in FEA, CFD and vibration analysis", "Results explained by physical causes, not only a model score", "An in-house motor and bearing test setup"].map((t) => <Check key={t}>{t}</Check>)}
+              {["DAQ hardware and software built in-house", "Simulation work in FEA, CFD and rotordynamics", "Results explained by physical causes, not only a model score", "An in-house motor and bearing test setup"].map((t) => <Check key={t}>{t}</Check>)}
             </ul>
           </div>
           <Reveal as="figure" from="right">
