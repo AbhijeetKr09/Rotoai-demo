@@ -83,7 +83,7 @@ export const services: Service[] = [
   },
   {
     slug: "rotordynamic-vibration-analysis",
-    title: "Rotordynamic & Vibration Analysis",
+    title: "Vibration Analysis",
     short: "Rotor-bearing models, critical speeds and vibration diagnosis.",
     intro:
       "We model rotor-bearing systems and study how they vibrate, so critical speeds, stability margins and fault signatures are known before they cause a breakdown.",

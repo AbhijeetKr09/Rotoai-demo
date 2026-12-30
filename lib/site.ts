@@ -36,7 +36,7 @@ export const nav: NavItem[] = [
       { label: "All services", href: "/services" },
       { label: "Predictive Maintenance", href: "/services/predictive-maintenance" },
       { label: "Design & Simulation", href: "/services/engineering-design-simulation" },
-      { label: "Rotordynamic & Vibration", href: "/services/rotordynamic-vibration-analysis" },
+      { label: "Vibration Analysis", href: "/services/rotordynamic-vibration-analysis" },
     ],
   },
   {
