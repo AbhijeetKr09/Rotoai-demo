@@ -39,51 +39,39 @@
   --color-mist-300: #d7d9dd;
   --color-mist-400: #aab0b9;
 
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-plex), system-ui, sans-serif;
+  --font-mono: var(--font-mono-tech), ui-monospace, monospace;
+  --font-display: var(--font-archivo), var(--font-plex), system-ui, sans-serif;
 
-  --shadow-soft: 0 20px 45px -15px rgba(19, 35, 61, 0.18);
-  --shadow-card: 0 10px 30px -10px rgba(19, 35, 61, 0.12);
-  --shadow-glow: 0 0 0 1px rgba(255, 255, 255, 0.4),
-    0 20px 60px -20px rgba(193, 44, 97, 0.35);
+  --shadow-card: 0 24px 48px -24px rgba(11, 21, 38, 0.35);
 
-  --radius-4xl: 2rem;
+  /* Buttons and inputs, then cards, then full panels. */
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+  --radius-2xl: 14px;
+  --radius-3xl: 22px;
 
-  --animate-marquee: marquee 32s linear infinite;
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-float-delay: float 7s ease-in-out infinite 2s;
-}
-
-@keyframes marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-16px);
-  }
-}
-
-@utility bg-grid-pattern {
-  background-image: linear-gradient(
-      to right,
-      rgba(19, 35, 61, 0.05) 1px,
-      transparent 1px
-    ),
-    linear-gradient(to bottom, rgba(19, 35, 61, 0.05) 1px, transparent 1px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.font-display {
+  font-stretch: 108%;
+}
+
+main {
+  overflow-x: clip;
 }
 
 body {
@@ -107,35 +95,337 @@ body {
   }
 }
 
-.text-gradient-light {
-  background-image: linear-gradient(90deg, #f6b9d0, #e35a91 55%, #c12c61);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.reveal {
+/*
+ * Container motion.
+ * - data-reveal: a container travels into place once, when it scrolls into view.
+ *   700 ms suits the 60 to 90px it covers; small controls stay at 150 to 300 ms.
+ * - Scroll-linked rules below tie a container's position to the scrollbar.
+ * Only transform and opacity move. All of it is off under prefers-reduced-motion.
+ */
+[data-motion] [data-reveal] {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transform: var(--from, translate3d(0, 64px, 0));
+  transition:
+    opacity 500ms linear var(--d, 0ms),
+    transform 700ms var(--ease-out) var(--d, 0ms);
 }
 
-.reveal.is-visible {
+[data-motion] [data-reveal="left"] {
+  --from: translate3d(-90px, 0, 0);
+}
+
+[data-motion] [data-reveal="right"] {
+  --from: translate3d(90px, 0, 0);
+}
+
+[data-motion] [data-reveal="grow"] {
+  --from: translate3d(0, 48px, 0) scale(0.9);
+}
+
+[data-motion] [data-reveal][data-in] {
   opacity: 1;
   transform: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
+@media print {
+  [data-motion] [data-reveal] {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* A container that lifts under the pointer. */
+.lift {
+  transition:
+    transform 300ms var(--ease-out),
+    box-shadow 300ms var(--ease-out),
+    border-color 200ms ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lift:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+/* Sector panels: the open one takes the room. Six fixed-height boxes, so the relayout is small. */
+.expand {
+  flex: 1 1 0%;
+  transition: flex-grow 500ms var(--ease-out);
+}
+
+.expand[aria-selected="true"] {
+  flex-grow: 5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lift,
+  .expand {
     transition: none;
   }
 }
 
-.text-gradient {
-  background-image: linear-gradient(90deg, #264470, #c12c61);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Panels that pin and pile up. Plain sticky, so it works in every browser. */
+@media (min-width: 1024px) and (min-height: 660px) {
+  .pile > li {
+    position: sticky;
+    top: calc(5.5rem + var(--i) * 0.9rem);
+  }
+
+  .pile > li > * {
+    height: min(34rem, calc(100svh - 11.5rem));
+  }
+
+  .hero-pin {
+    position: sticky;
+    top: 4rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Content swapped in place: tab panels, steps, menus. */
+  .swap-in {
+    animation: swap-in 300ms var(--ease-out) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* A container that drifts against the page as it passes. */
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+
+    .draw-x,
+    .draw-y {
+      animation: draw-x linear both;
+      animation-timeline: view();
+      animation-range: cover 10% cover 40%;
+    }
+
+    .draw-x {
+      transform-origin: left;
+    }
+
+    .draw-y {
+      animation-name: draw-y;
+      transform-origin: top;
+    }
+
+    @media (min-width: 1024px) and (min-height: 660px) {
+      /* The hero steps back while the next panel slides over it. */
+      .hero-back {
+        animation: hero-back linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 90svh;
+      }
+
+      .hero-slow {
+        animation: hero-slow linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 90svh;
+      }
+
+      .hero-fast {
+        animation: hero-fast linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 90svh;
+      }
+
+      /* Earlier panels in a pile shrink as later ones land on them. */
+      .pile {
+        view-timeline: --pile;
+      }
+
+      .pile > li > * {
+        transform-origin: 50% 0;
+        animation: pile-back linear both;
+        animation-timeline: --pile;
+        animation-range: exit-crossing calc(var(--i) / var(--n) * 100%) exit-crossing calc((var(--i) + 1) / var(--n) * 100%);
+      }
+
+      .pile > li:last-child > * {
+        animation: none;
+      }
+
+      /* A row of cards that travels sideways while the section is pinned. */
+      .side {
+        height: 260vh;
+        view-timeline: --side;
+        /* Without this the page's scroll-padding shifts the start by 88px. */
+        view-timeline-inset: 0px;
+      }
+
+      .side-pin {
+        position: sticky;
+        top: 4rem;
+        height: calc(100vh - 4rem);
+        overflow: clip;
+      }
+
+      .side-view {
+        overflow: visible;
+      }
+
+      .side-track {
+        width: max-content;
+        animation: side linear both;
+        animation-timeline: --side;
+        animation-range: contain 0% contain 100%;
+      }
+
+      .side-bar {
+        transform-origin: left;
+        animation: draw-x linear both;
+        animation-timeline: --side;
+        animation-range: contain 0% contain 100%;
+      }
+    }
+  }
+
+  /* Page change: old page leaves quickly, new one settles. */
+  ::view-transition-old(.page) {
+    animation: fade-out 100ms var(--ease-in) both;
+  }
+
+  ::view-transition-new(.page) {
+    animation: swap-in 200ms var(--ease-out) 100ms both;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 200ms;
+  }
+
+  /* A project image travels from its card to the project page. */
+  ::view-transition-group(.morph) {
+    animation-duration: 300ms;
+    animation-timing-function: var(--ease-out);
+    z-index: 1;
+  }
+}
+
+/* The header stays put while pages change under it. */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 2;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(44px);
+  }
+  to {
+    transform: translateY(-44px);
+  }
+}
+
+@keyframes hero-back {
+  to {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes hero-slow {
+  to {
+    transform: translateY(60px);
+  }
+}
+
+@keyframes hero-fast {
+  to {
+    transform: translateY(-130px);
+  }
+}
+
+@keyframes pile-back {
+  to {
+    transform: scale(calc(0.88 + var(--i) * 0.03));
+  }
+}
+
+@keyframes side {
+  to {
+    transform: translateX(calc(-100% + 100vw));
+  }
+}
+
+@keyframes draw-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes draw-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* Range input for the interactive figures. The track takes the text colour. */
+.range {
+  appearance: none;
+  height: 2.75rem;
+  width: 100%;
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+  cursor: pointer;
+}
+
+.range::-webkit-slider-thumb {
+  appearance: none;
+  height: 1.75rem;
+  width: 0.875rem;
+  border-radius: 3px;
+  background: var(--color-magenta-500);
+}
+
+.range::-moz-range-thumb {
+  height: 1.75rem;
+  width: 0.875rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--color-magenta-500);
+}
+
+.range:focus-visible {
+  outline: 2px solid var(--color-magenta-500);
+  outline-offset: 2px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

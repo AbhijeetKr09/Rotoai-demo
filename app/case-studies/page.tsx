@@ -1,60 +1,27 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Container from "@/components/Container";
-import PageHero from "@/components/PageHero";
-import Reveal from "@/components/Reveal";
-import CTABand from "@/components/CTABand";
-import { ArrowIcon } from "@/components/Icons";
-import { caseStudies } from "@/lib/data";
+import { CTA, MediaCard, PageHeader, Section } from "@/components/ui";
+import { caseStudies } from "@/lib/content";
+import { caseStudyArt, photos } from "@/lib/media";
 
 export const metadata: Metadata = {
-  title: "Case Studies — RotoAI",
-  description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+  title: "Case Studies",
+  description: "Selected RotoAI engineering projects in condition monitoring, FEA, CFD and rotordynamics.",
 };
 
-export default function CaseStudiesPage() {
+export default function CaseStudies() {
   return (
     <>
-      <PageHero
-        eyebrow="Case studies"
-        title="Built for the"
-        accent="toughest jobs."
-        copy="Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor."
-        image="/images/factory-orange.jpg"
-        alt="Orange industrial robots on an assembly line"
-        crumbs={[{ label: "Resources" }, { label: "Case Studies" }]}
-      />
-
-      <section className="bg-mist-50 py-24 lg:py-32">
-        <Container className="grid gap-8 md:grid-cols-2">
-          {caseStudies.map((c, n) => (
-            <Reveal key={c.title} delay={(n % 2) * 100}>
-              <article className="group relative min-h-[26rem] overflow-hidden rounded-4xl">
-                <Image
-                  src={c.image}
-                  alt={c.alt}
-                  fill
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover transition duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-8">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-widest text-magenta-300">{c.tag}</p>
-                    <h2 className="mt-2 font-display text-2xl font-bold text-white">{c.title}</h2>
-                    <p className="mt-2 max-w-md text-sm text-white/70">{c.copy}</p>
-                  </div>
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-navy-900 transition group-hover:bg-magenta-600 group-hover:text-white">
-                    <ArrowIcon />
-                  </span>
-                </div>
-              </article>
-            </Reveal>
+      <PageHeader title="Selected engineering projects" copy="Monitoring, simulation and vibration work on pump lines, medical devices, cutting tools and air conditioners." crumbs={[{ label: "Case Studies" }]} photo={photos.factory} />
+      <Section>
+        <div className="grid gap-6 sm:grid-cols-2">
+          {caseStudies.map((c, i) => (
+            <MediaCard key={c.slug} as="h2" from={i === 0 ? "grow" : i % 2 ? "left" : "right"} href={`/case-studies/${c.slug}`} photo={caseStudyArt[c.slug]} morph={`case-${c.slug}`} kicker={`${c.method}, ${c.sector.toLowerCase()}`} title={c.title} copy={c.focus} cta="Read the case study" wide={i === 0}>
+              <p className="mt-4 text-sm leading-relaxed text-navy-800/75">{c.areas.join(", ")}</p>
+            </MediaCard>
           ))}
-        </Container>
-      </section>
-
-      <CTABand />
+        </div>
+      </Section>
+      <CTA title="Working on a similar problem?" label="Request an Enquiry" href="/contact?type=Engineering%20Services" />
     </>
   );
 }

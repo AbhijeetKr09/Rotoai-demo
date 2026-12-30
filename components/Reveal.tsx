@@ -1,41 +1,23 @@
-"use client";
+type From = "up" | "left" | "right" | "grow";
 
-import { useEffect, useRef } from "react";
-
+/** A container that travels into place the first time it scrolls into view. */
 export default function Reveal({
   children,
-  className = "",
+  from = "up",
   delay = 0,
+  className = "",
+  as: Tag = "div",
 }: {
   children: React.ReactNode;
-  className?: string;
+  from?: From;
+  /** Position in a staggered group; each step waits 90 ms longer. */
   delay?: number;
+  className?: string;
+  as?: "div" | "li" | "figure";
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add("is-visible");
-          io.disconnect();
-        }
-      },
-      { threshold: 0.12 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
   return (
-    <div
-      ref={ref}
-      className={`reveal ${className}`}
-      style={{ transitionDelay: `${delay}ms` }}
-    >
+    <Tag data-reveal={from} className={className} style={{ "--d": `${delay * 90}ms` } as React.CSSProperties}>
       {children}
-    </div>
+    </Tag>
   );
 }

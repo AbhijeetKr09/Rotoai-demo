@@ -1,573 +1,222 @@
 import Image from "next/image";
+import Link from "next/link";
 import Container from "@/components/Container";
 import Button from "@/components/Button";
-import CTABand from "@/components/CTABand";
+import ProjectRail from "@/components/ProjectRail";
 import Reveal from "@/components/Reveal";
-import TestimonialSlider from "@/components/TestimonialSlider";
-import ContactForm from "@/components/ContactForm";
+import { SectorExplorer } from "@/components/interactive";
+import { Check, CTA, LinkCue, LogoList, MediaCard, Panel, Section } from "@/components/ui";
+import { benefits, companyFacts, daqSignals, deployments, portfolio, services, visionCapabilities, workflow } from "@/lib/content";
+import { media, photos, type Photo } from "@/lib/media";
 
-const logos = ["Lorem", "Ipsum", "Dolor", "Consectetur", "Adipiscing", "Tempor"];
-
-const heroStats = [
-  { value: "30%", label: "Lorem reduction in downtime" },
-  { value: "24/7", label: "Ipsum remote monitoring" },
-  { value: "3 mo", label: "Dolor time to ROI" },
+/** Headline figures from daqSpecs in lib/content.ts. */
+const daqFacts = [
+  ["8 channels", "sampled at the same time"],
+  ["10 kS/s", "on every channel"],
+  ["USB + Wi-Fi", "to a PC in the plant"],
+  ["No internet", "needed to run on site"],
 ];
 
-const services = [
+const stage: { photo: Photo; fill: string; tick: string; points: string[]; link: [string, string]; contain?: boolean }[] = [
   {
-    title: "Lorem Automation",
-    copy: "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.",
-    icon: BoltIcon,
+    photo: media.machines,
+    fill: "bg-navy-900 text-white",
+    tick: "[--tick:var(--color-magenta-400)]",
+    points: daqSignals.map((s) => `${s.title}: ${s.copy.charAt(0).toLowerCase()}${s.copy.slice(1)}`),
+    link: ["Predictive maintenance", "/services/predictive-maintenance"],
   },
   {
-    title: "Ipsum Integration",
-    copy: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi.",
-    icon: LayersIcon,
+    photo: media.daq,
+    fill: "bg-skyblue-200 text-navy-950",
+    tick: "",
+    points: ["Up to 8 analogue sensors, ±10 V input", "Up to 10 kS/s on every channel", "Continuous and instantaneous modes", "OLED display for range, rate and buffer"],
+    link: ["See the RotoAI DAQ", "/products/daq"],
   },
   {
-    title: "Dolor Analytics",
-    copy: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.",
-    icon: ChartIcon,
+    photo: media.visionAnalytics,
+    fill: "border border-navy-900/15 bg-white text-navy-900",
+    tick: "",
+    points: [...visionCapabilities[2].items.slice(0, 2), visionCapabilities[3].items[0], visionCapabilities[4].items[0]],
+    link: ["See RotoAI Vision", "/products/vision"],
+    contain: true,
   },
   {
-    title: "Sit Consulting",
-    copy: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.",
-    icon: CompassIcon,
-  },
-];
-
-type Tile =
-  | { kind: "stat"; value: string; label: string; tone: "light" | "navy" | "magenta" }
-  | { kind: "img"; src: string; alt: string };
-
-const tiles: Tile[] = [
-  { kind: "stat", value: "80%", label: "Lorem ipsum dolor sit amet consectetur", tone: "light" },
-  { kind: "img", src: "/images/power-night.jpg", alt: "Industrial power plant lit up at night" },
-  { kind: "stat", value: "72M", label: "Adipiscing elit sed do eiusmod tempor", tone: "navy" },
-  { kind: "img", src: "/images/machines.jpg", alt: "Rows of machines inside a factory" },
-  { kind: "img", src: "/images/line-equipment.jpg", alt: "A line of electrical equipment in a factory" },
-  { kind: "stat", value: "285k", label: "Ut enim ad minim veniam quis nostrud", tone: "magenta" },
-  { kind: "img", src: "/images/weld.jpg", alt: "Welder working on metal with sparks" },
-  { kind: "stat", value: "100+", label: "Duis aute irure dolor in reprehenderit", tone: "light" },
-];
-
-const toneClass = {
-  light: "bg-white text-navy-900 border border-navy-900/5",
-  navy: "bg-navy-800 text-white",
-  magenta: "bg-magenta-600 text-white",
-};
-
-const steps = [
-  {
-    title: "Lorem Deployment",
-    copy: "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore.",
-    icon: LayersIcon,
-  },
-  {
-    title: "Ipsum Connect",
-    copy: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.",
-    icon: WifiIcon,
-  },
-  {
-    title: "Dolor Predict",
-    copy: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.",
-    icon: BellIcon,
-  },
-];
-
-const work = [
-  {
-    title: "Lorem Ipsum Plant Expansion",
-    tag: "Lorem · 2026",
-    src: "/images/factory-orange.jpg",
-    alt: "Orange industrial robots on an assembly line",
-    className: "lg:col-span-7 lg:row-span-2 min-h-[22rem]",
-  },
-  {
-    title: "Dolor Sit Control Upgrade",
-    tag: "Ipsum · 2025",
-    src: "/images/control-panel.jpg",
-    alt: "Touchscreen control panel on an industrial machine",
-    className: "lg:col-span-5 min-h-[16rem]",
-  },
-  {
-    title: "Amet Consectetur Retrofit",
-    tag: "Dolor · 2025",
-    src: "/images/factory-interior.jpg",
-    alt: "Interior of a large industrial factory",
-    className: "lg:col-span-5 min-h-[16rem]",
+    photo: media.visionDashboard,
+    fill: "bg-magenta-800 text-white",
+    tick: "[--tick:#fff]",
+    points: [...visionCapabilities[1].items, visionCapabilities[5].items[0]],
+    link: ["Talk to an engineer", "/contact?type=Predictive%20Maintenance"],
+    contain: true,
   },
 ];
 
 export default function Home() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-navy-950">
-        <Image
-          src="/images/hero-robot.jpg"
-          alt="Blue industrial robot arm on an automated production line"
-          fill
-          priority
-          sizes="100vw"
-          className="-z-20 object-cover"
-        />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950/95 via-navy-950/55 to-transparent" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950 via-transparent to-navy-950/30" />
-
-        <Container className="relative pb-10 pt-40">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white/90 backdrop-blur">
-              <span className="h-1.5 w-1.5 rounded-full bg-magenta-400" />
-              Lorem ipsum · Industrial AI
-            </span>
-            <h1 className="mt-6 font-display text-5xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
-              Lorem ipsum dolor
-              <br />
-              <span className="text-gradient-light">sit amet consectetur.</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
-              Adipiscing elit sed do eiusmod tempor incididunt ut labore et
-              dolore magna aliqua enim ad minim veniam quis nostrud.
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Button href="/contact" variant="primary" arrow className="px-7 py-4">
-                Request a Demo
-              </Button>
-              <Button href="/services" variant="outline" className="px-7 py-4">
-                Explore Services
-              </Button>
-            </div>
-          </div>
-
-          {/* floating live card */}
-          <div className="absolute bottom-40 right-8 hidden w-72 rounded-3xl border border-white/15 bg-white/10 p-5 text-white shadow-soft backdrop-blur-xl xl:block">
-            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-white/70">
-              <span>Live monitoring</span>
-              <span className="flex items-center gap-1.5">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-                Online
-              </span>
-            </div>
-            <div className="mt-4 flex h-16 items-end gap-1.5">
-              {[40, 65, 50, 80, 55, 90, 70, 60, 85, 45].map((h, n) => (
-                <span
-                  key={n}
-                  style={{ height: `${h}%` }}
-                  className={`flex-1 rounded-t-md ${n === 5 ? "bg-magenta-400" : "bg-white/30"}`}
-                />
-              ))}
-            </div>
-            <p className="mt-4 text-sm text-white/70">
-              Lorem ipsum dolor sit amet consectetur.
-            </p>
-          </div>
-
-          <dl className="mt-16 grid grid-cols-3 gap-6 border-t border-white/15 pt-8">
-            {heroStats.map((s) => (
-              <div key={s.label}>
-                <dt className="font-display text-3xl font-bold text-white sm:text-4xl">
-                  {s.value}
-                </dt>
-                <dd className="mt-1 text-xs text-white/55 sm:text-sm">{s.label}</dd>
+      <div>
+        <section className="hero-pin bg-navy-950 text-white">
+          <Container className="hero-back flex flex-col justify-between gap-10 py-10 lg:h-[calc(100svh-4rem)] lg:max-h-[52rem] lg:min-h-[35rem] lg:py-8">
+            <div className="grid flex-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
+              <Reveal from="left" className="lg:col-span-6">
+                <h1 className="text-balance font-display text-[2.5rem] font-semibold leading-[1.03] tracking-tight sm:text-6xl xl:text-[3.9rem]">
+                  <span className="whitespace-nowrap">Physics-based</span> AI for the machines your plant depends on
+                </h1>
+                <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
+                  We combine engineering simulation, our own DAQ hardware and monitoring software to help industrial teams catch faults early and build better products.
+                </p>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  <Button href="/contact?type=Engineering%20Services">Talk to an engineer</Button>
+                  <Button href="/products" variant="light">See our products</Button>
+                </div>
+              </Reveal>
+              <div className="relative aspect-[6/5] lg:col-span-6 lg:aspect-auto lg:h-full lg:max-h-[31rem]">
+                <Reveal from="right" className="absolute inset-y-0 left-[14%] right-0">
+                  <div className="hero-slow relative h-full overflow-hidden rounded-3xl">
+                    <Image src={photos.hero.src} alt="" fill preload sizes="(min-width: 1024px) 45vw, 90vw" className="object-cover object-[70%_center]" />
+                  </div>
+                </Reveal>
+                <Reveal from="up" delay={3} className="absolute bottom-[6%] left-0 w-[58%]">
+                  <div className="hero-fast overflow-hidden rounded-2xl border-4 border-navy-950 bg-white shadow-card">
+                    <Image src={media.visionDashboard.src} alt={media.visionDashboard.alt} width={1920} height={1018} preload sizes="(min-width: 1024px) 26vw, 55vw" className="h-auto w-full" />
+                  </div>
+                </Reveal>
+                <Reveal from="right" delay={5} className="absolute right-[5%] top-[6%] w-[36%]">
+                  <div className="hero-fast overflow-hidden rounded-2xl border-4 border-navy-950 shadow-card">
+                    <Image src={media.daq.src} alt={media.daq.alt} width={994} height={573} sizes="(min-width: 1024px) 17vw, 35vw" className="h-auto w-full" />
+                  </div>
+                </Reveal>
               </div>
-            ))}
-          </dl>
-        </Container>
-      </section>
+            </div>
+            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/15 lg:grid-cols-4">
+              {daqFacts.map(([v, k]) => (
+                <div key={v} className="bg-navy-900 px-5 py-4">
+                  <dt className="font-display text-lg font-semibold sm:text-xl">{v}</dt>
+                  <dd className="text-sm text-white/75">{k}</dd>
+                </div>
+              ))}
+            </dl>
+          </Container>
+        </section>
 
-      {/* Logo marquee */}
-      <section className="border-b border-navy-900/5 bg-white py-10">
-        <Container>
-          <p className="mb-6 text-center text-xs font-semibold uppercase tracking-widest text-navy-800/40">
-            Trusted by lorem ipsum teams worldwide
-          </p>
-        </Container>
-        <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
-          <div className="flex w-max animate-marquee gap-20">
-            {[...logos, ...logos].map((logo, i) => (
-              <span
-                key={`${logo}-${i}`}
-                className="font-display text-2xl font-extrabold tracking-tight text-navy-900/25"
-              >
-                {logo}
-              </span>
+        <div className="relative z-10 rounded-t-3xl bg-white">
+          <Container className="py-16 lg:py-24">
+            <div className="mb-12 grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-8">
+              <Reveal from="left" className="lg:col-span-6">
+                <h2 className="text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight text-navy-900 sm:text-4xl">Engineering, hardware and software from one team</h2>
+              </Reveal>
+              <Reveal from="right" className="lg:col-span-6">
+                <p className="text-lg leading-relaxed text-navy-800/80">The engineers who run your simulation also build the DAQ and the monitoring software. Take one part, or have it all set up together.</p>
+              </Reveal>
+            </div>
+            <div className="grid gap-5 lg:grid-cols-12">
+              <Reveal from="left" className="lg:col-span-7">
+                <div className="grid h-full overflow-hidden rounded-3xl bg-navy-900 text-white sm:grid-cols-2">
+                  <div className="flex flex-col p-7 sm:p-8">
+                    <h3 className="font-display text-2xl font-semibold">Engineering services</h3>
+                    <ul className="mt-6 flex-1 divide-y divide-white/15 border-y border-white/15">
+                      {services.map((s) => (
+                        <li key={s.slug}>
+                          <Link href={`/services/${s.slug}`} className="group block py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-magenta-400">
+                            <span className="block font-semibold transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-2">{s.title}</span>
+                            <span className="mt-1 block text-sm leading-relaxed text-white/75">{s.short}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                    <Link href="/services" className="mt-6 self-start py-1 font-semibold underline decoration-white/40 underline-offset-4 hover:decoration-white">All services</Link>
+                  </div>
+                  <div className="relative min-h-64 overflow-hidden">
+                    <Image src={media.indoorUnit.src} alt={media.indoorUnit.alt} fill sizes="(min-width: 1024px) 30vw, 100vw" className="object-cover object-left" />
+                  </div>
+                </div>
+              </Reveal>
+              <div className="lg:col-span-5">
+                <MediaCard from="right" delay={1} href="/products/daq" photo={media.daq} title="RotoAI 8CH DAQ" copy="Our own data acquisition unit. It sits next to the machine, samples up to eight sensors at once and timestamps every reading." cta="See the specification" />
+              </div>
+              <div className="lg:col-span-4"><MediaCard href="/products/vision" photo={media.visionDashboard} title="RotoAI Vision" copy="Live values, spectra, trends and fault alerts, on a layout of your own machine." cta="See the software" /></div>
+              <div className="lg:col-span-4"><MediaCard delay={1} href="/products/digital-twin" photo={media.twinPump} title="Digital twins" copy="A physics model of the machine, checked against how it actually runs." cta="How the twin works" /></div>
+              <div className="lg:col-span-4"><MediaCard delay={2} href="/products/setup" photo={media.testRig} title="Set up in your plant" copy="Sensors, DAQ and a laptop. We help with installation and the first recording." cta="See a local setup" /></div>
+            </div>
+          </Container>
+        </div>
+      </div>
+
+      <Section tone="mist" title="From machine to decision" intro="How a reading on the shop floor turns into a maintenance decision, step by step.">
+        <ol className="pile space-y-5" style={{ "--n": workflow.length } as React.CSSProperties}>
+          {workflow.map((w, i) => {
+            const s = stage[i];
+            return (
+              <li key={w.step} style={{ "--i": i } as React.CSSProperties}>
+                <div className={`grid overflow-hidden rounded-3xl shadow-card lg:grid-cols-12 ${s.fill}`}>
+                  <div className="flex flex-col p-7 sm:p-10 lg:col-span-5 lg:py-8">
+                    <h3 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">{w.step}</h3>
+                    <p className="mt-4 text-lg leading-relaxed">{w.copy}</p>
+                    <ul className={`mt-6 space-y-2.5 ${s.tick}`}>{s.points.map((x) => <Check key={x}>{x}</Check>)}</ul>
+                    <Link href={s.link[1]} className="mt-auto self-start pt-6 font-semibold underline decoration-current/40 underline-offset-4 hover:decoration-current">{s.link[0]}</Link>
+                  </div>
+                  <div className="relative aspect-[16/10] lg:col-span-7 lg:aspect-auto">
+                    <Image src={s.photo.src} alt={s.photo.alt} fill sizes="(min-width: 1024px) 58vw, 100vw" className={s.contain ? "object-cover object-left-top lg:rounded-tl-2xl" : "object-cover"} />
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </Section>
+
+      <Section title="Why we start with physics" intro="A machine-learning model is only as good as the data behind it. We pair it with physics-based models and our own measurements, so every result can be traced back to how the machine works.">
+        <div className="grid gap-5 lg:grid-cols-12">
+          <Reveal from="left" as="figure" className="lg:col-span-5">
+            <div className="flex h-full flex-col overflow-hidden rounded-3xl bg-navy-900 text-white">
+              <div className="relative min-h-56 flex-1"><Image src={media.testRig.src} alt={media.testRig.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" /></div>
+              <figcaption className="p-6 leading-relaxed text-white/85">Our in-house motor and bearing setup, where we test the DAQ and RotoAI Vision.</figcaption>
+            </div>
+          </Reveal>
+          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+            {benefits.map((b, i) => (
+              <Panel key={b.title} title={b.title} from="right" delay={i} tone={i === 0 ? "sky" : "white"} className={i === 0 ? "sm:col-span-2" : ""}>{b.copy}</Panel>
             ))}
+            <Reveal from="right" delay={3} className="sm:col-span-2">
+              <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-navy-900/15 sm:grid-cols-4">
+                {companyFacts.map(([v, k]) => (
+                  <div key={k} className="flex flex-col-reverse justify-end bg-mist-100 p-5">
+                    <dt className="mt-1 text-sm text-navy-800/80">{k}</dt>
+                    <dd className="font-display text-xl font-semibold text-navy-900">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
           </div>
         </div>
-      </section>
+      </Section>
 
-      {/* About */}
-      <section id="about" className="bg-mist-50 py-24 lg:py-32">
-        <Container className="grid items-center gap-14 lg:grid-cols-2">
-          <Reveal className="grid grid-cols-2 gap-4">
-            <div className="relative col-span-1 row-span-2 min-h-[26rem] overflow-hidden rounded-4xl">
-              <Image
-                src="/images/engineers.jpg"
-                alt="Engineers reviewing diagnostics on a laptop on the factory floor"
-                fill
-                sizes="(min-width: 1024px) 25vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="relative aspect-square overflow-hidden rounded-4xl">
-              <Image
-                src="/images/control-panel.jpg"
-                alt="Industrial control panel with touchscreen"
-                fill
-                sizes="(min-width: 1024px) 25vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="flex aspect-square flex-col justify-end rounded-4xl bg-magenta-600 p-6 text-white">
-              <p className="font-display text-5xl font-extrabold">98%</p>
-              <p className="mt-1 text-sm text-white/80">Ipsum satisfaction rate</p>
-            </div>
-          </Reveal>
+      <ProjectRail title="Selected projects" action={<Button href="/case-studies" variant="light">All case studies</Button>} />
 
-          <Reveal delay={100}>
-            <span className="text-xs font-semibold uppercase tracking-widest text-magenta-700">
-              About RotoAI
-            </span>
-            <h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-navy-900 sm:text-4xl lg:text-5xl">
-              We believe in lorem ipsum dolor sit amet, consectetur adipiscing.
-            </h2>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy-800/65">
-              Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-              Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
-              nisi ut aliquip ex ea commodo consequat.
-            </p>
-            <ul className="mt-8 space-y-3">
-              {[
-                "Reduce lorem costs by up to 40%",
-                "Increase ipsum lifespan through optimal loads",
-                "Enterprise-grade dolor security and encryption",
-              ].map((item) => (
-                <li key={item} className="flex items-center gap-3 text-navy-900">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-magenta-100 text-magenta-700">
-                    <CheckIcon />
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-10">
-              <Button href="/about" variant="secondary" arrow>
-                Learn more
-              </Button>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
+      <Section title="Sectors we serve" intro="The same physics applies wherever a shaft turns, a structure carries load or air has to move.">
+        <Reveal from="grow"><SectorExplorer /></Reveal>
+      </Section>
 
-      {/* Services */}
-      <section id="services" className="bg-white py-24 lg:py-32">
-        <Container>
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <span className="text-xs font-semibold uppercase tracking-widest text-magenta-700">
-              What we do
-            </span>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl lg:text-5xl">
-              Lorem ipsum dolor sit amet consectetur
-            </h2>
-            <p className="mt-5 text-navy-800/65">
-              Adipiscing elit sed do eiusmod tempor incididunt ut labore et
-              dolore magna aliqua ut enim ad minim veniam.
-            </p>
-          </Reveal>
+      <Section tone="mist" title="Keep the data in the plant, or see it from anywhere" intro="Both options use the same DAQ. The choice changes how data travels and who can see it.">
+        <div className="grid gap-5 lg:grid-cols-2">
+          {deployments.map((d, i) => (
+            <Reveal key={d.id} from={i ? "right" : "left"}>
+              <Link href="/products/deployment" className={`lift group flex h-full flex-col rounded-3xl p-7 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-magenta-600 sm:p-10 ${i ? "bg-navy-900 text-white [--tick:var(--color-magenta-400)]" : "border border-navy-900/15 bg-white text-navy-900"}`}>
+                <p className="font-medium opacity-80">{d.label}</p>
+                <h3 className="mt-2 font-display text-2xl font-semibold leading-tight sm:text-3xl">{d.headline}</h3>
+                <p className="mt-4 leading-relaxed opacity-90">{d.chain.join(" → ")}</p>
+                <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">{d.points.slice(0, 6).map((p) => <Check key={p}>{p}</Check>)}</ul>
+                <span className="mt-auto pt-8">{i ? <span className="font-semibold underline decoration-white/40 underline-offset-4 group-hover:decoration-white">Compare the two</span> : <LinkCue>Compare the two</LinkCue>}</span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
 
-          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {services.map(({ title, copy, icon: Icon }, n) => (
-              <Reveal key={title} delay={n * 80}>
-                <div className="group h-full rounded-3xl border border-navy-900/5 bg-mist-50 p-7 transition duration-300 hover:-translate-y-1.5 hover:bg-white hover:shadow-soft">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-navy-900 text-white transition group-hover:bg-magenta-600">
-                    <Icon />
-                  </div>
-                  <h3 className="mt-6 font-display text-lg font-bold text-navy-900">
-                    {title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-navy-800/60">
-                    {copy}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+      <Section title="Institutions and programmes behind RotoAI" intro="RotoAI works out of the Research and Innovation Park at IIT Delhi, with support from these institutions and programmes.">
+        <LogoList items={[...portfolio.institutional, ...portfolio.ecosystem]} />
+      </Section>
 
-          {/* stat + photo bento */}
-          <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
-            {tiles.map((t, n) =>
-              t.kind === "stat" ? (
-                <div
-                  key={n}
-                  className={`flex min-h-52 flex-col justify-between rounded-3xl p-6 ${toneClass[t.tone]}`}
-                >
-                  <p className="font-display text-4xl font-extrabold lg:text-5xl">
-                    {t.value}
-                  </p>
-                  <p
-                    className={`text-sm ${t.tone === "light" ? "text-navy-800/60" : "text-white/75"}`}
-                  >
-                    {t.label}
-                  </p>
-                </div>
-              ) : (
-                <div
-                  key={n}
-                  className="relative min-h-52 overflow-hidden rounded-3xl"
-                >
-                  <Image
-                    src={t.src}
-                    alt={t.alt}
-                    fill
-                    sizes="(min-width: 1024px) 25vw, 50vw"
-                    className="object-cover transition duration-700 hover:scale-105"
-                  />
-                </div>
-              )
-            )}
-          </div>
-        </Container>
-      </section>
-
-      {/* How it works */}
-      <section id="process" className="relative overflow-hidden bg-navy-950 py-24 lg:py-32">
-        <div className="pointer-events-none absolute -right-32 top-0 h-96 w-96 rounded-full bg-magenta-700/25 blur-3xl" />
-        <Container className="relative">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <span className="text-xs font-semibold uppercase tracking-widest text-magenta-400">
-              How it works
-            </span>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-              From chaos to control in 3 steps
-            </h2>
-          </Reveal>
-
-          <div className="relative mt-16 grid gap-6 lg:grid-cols-3">
-            <div className="absolute left-[16%] right-[16%] top-8 hidden h-px bg-gradient-to-r from-transparent via-white/20 to-transparent lg:block" />
-            {steps.map(({ title, copy, icon: Icon }, n) => (
-              <Reveal key={title} delay={n * 100}>
-                <div className="relative h-full rounded-3xl border border-white/10 bg-white/[0.04] p-8 text-center backdrop-blur">
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-white/15 bg-navy-900 text-magenta-300">
-                    <Icon />
-                  </div>
-                  <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-magenta-400">
-                    Step {n + 1}
-                  </p>
-                  <h3 className="mt-2 font-display text-xl font-bold text-white">
-                    {title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-white/60">
-                    {copy}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* Work */}
-      <section id="work" className="bg-mist-50 py-24 lg:py-32">
-        <Container>
-          <Reveal className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
-              <span className="text-xs font-semibold uppercase tracking-widest text-magenta-700">
-                Our work in action
-              </span>
-              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl lg:text-5xl">
-                Built for the <span className="text-gradient">toughest jobs</span>
-              </h2>
-            </div>
-            <Button href="/case-studies" variant="secondary" arrow>
-              All case studies
-            </Button>
-          </Reveal>
-
-          <div className="mt-14 grid gap-6 lg:grid-cols-12">
-            {work.map((w, n) => (
-              <Reveal key={w.title} delay={n * 80} className={w.className}>
-                <article className="group relative h-full min-h-[inherit] overflow-hidden rounded-4xl">
-                  <Image
-                    src={w.src}
-                    alt={w.alt}
-                    fill
-                    sizes="(min-width: 1024px) 50vw, 100vw"
-                    className="object-cover transition duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/10 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-7">
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-widest text-magenta-300">
-                        {w.tag}
-                      </p>
-                      <h3 className="mt-1 font-display text-xl font-bold text-white sm:text-2xl">
-                        {w.title}
-                      </h3>
-                    </div>
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-navy-900 transition group-hover:bg-magenta-600 group-hover:text-white">
-                      <ArrowIcon />
-                    </span>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* Testimonials */}
-      <section className="bg-white py-24 lg:py-32">
-        <Container>
-          <Reveal className="mx-auto mb-14 max-w-2xl text-center">
-            <span className="text-xs font-semibold uppercase tracking-widest text-magenta-700">
-              Lorem feedback
-            </span>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl lg:text-5xl">
-              Ipsum dolor sit amet consectetur
-            </h2>
-          </Reveal>
-          <Reveal>
-            <TestimonialSlider />
-          </Reveal>
-        </Container>
-      </section>
-
-      {/* Contact */}
-      <section id="contact" className="bg-mist-50 py-24 lg:py-32">
-        <Container className="grid items-center gap-14 lg:grid-cols-2">
-          <Reveal>
-            <span className="text-xs font-semibold uppercase tracking-widest text-magenta-700">
-              Get in touch
-            </span>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl lg:text-5xl">
-              Schedule your discovery call
-            </h2>
-            <p className="mt-5 max-w-lg text-lg text-navy-800/65">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. No
-              pressure, just a sed do eiusmod assessment for your site.
-            </p>
-            <div className="mt-8 rounded-3xl border border-navy-900/5 bg-white p-6 shadow-card">
-              <p className="text-sm font-semibold text-navy-900">What we will cover</p>
-              <ul className="mt-4 space-y-3 text-sm text-navy-800/70">
-                {[
-                  "Current lorem pain points",
-                  "Site ipsum assessment",
-                  "ROI dolor projection and pilot options",
-                ].map((i) => (
-                  <li key={i} className="flex items-center gap-3">
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-magenta-100 text-magenta-700">
-                      <CheckIcon />
-                    </span>
-                    {i}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-5 border-t border-navy-900/5 pt-4 text-xs text-navy-800/50">
-                30 minutes · Video or phone
-              </p>
-            </div>
-          </Reveal>
-          <Reveal delay={100}>
-            <ContactForm />
-          </Reveal>
-        </Container>
-      </section>
-
-      <CTABand />
+      <CTA title="Have a design to validate or a machine to monitor?" label="Request an Enquiry" href="/contact" />
     </>
-  );
-}
-
-function svgProps() {
-  return {
-    width: 22,
-    height: 22,
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.6,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-  };
-}
-
-function BoltIcon() {
-  return (
-    <svg {...svgProps()}>
-      <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" />
-    </svg>
-  );
-}
-
-function LayersIcon() {
-  return (
-    <svg {...svgProps()}>
-      <path d="M12 3l9 5-9 5-9-5 9-5z" />
-      <path d="M3 13l9 5 9-5" />
-    </svg>
-  );
-}
-
-function ChartIcon() {
-  return (
-    <svg {...svgProps()}>
-      <path d="M4 20V10M12 20V4M20 20v-7" />
-    </svg>
-  );
-}
-
-function CompassIcon() {
-  return (
-    <svg {...svgProps()}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M15 9l-2 6-4 2 2-6 4-2z" />
-    </svg>
-  );
-}
-
-function WifiIcon() {
-  return (
-    <svg {...svgProps()}>
-      <path d="M2 9a15 15 0 0120 0M5 12.500a10 10 0 0114 0M8.500 16a5 5 0 017 0" />
-      <circle cx="12" cy="19.500" r="0.800" fill="currentColor" />
-    </svg>
-  );
-}
-
-function BellIcon() {
-  return (
-    <svg {...svgProps()}>
-      <path d="M6 9a6 6 0 1112 0c0 6 2 7 2 7H4s2-1 2-7zM10 20a2 2 0 004 0" />
-    </svg>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 20 20" fill="none">
-      <path
-        d="M4 10.500l4 4 8-9"
-        stroke="currentColor"
-        strokeWidth="2.400"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function ArrowIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
-      <path
-        d="M5 15L15 5m0 0H7m8 0v8"
-        stroke="currentColor"
-        strokeWidth="1.800"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
   );
 }
