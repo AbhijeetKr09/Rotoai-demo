@@ -6,7 +6,7 @@ import { photos, servicePhotos } from "@/lib/media";
 export const metadata: Metadata = {
   title: "Engineering Services",
   description:
-    "Engineering simulation, rotordynamics and predictive maintenance for products and industrial machines.",
+    "Engineering simulation, vibration analysis and predictive maintenance for products and industrial machines.",
 };
 
 export default function Services() {
@@ -17,7 +17,7 @@ export default function Services() {
         copy="Simulation, vibration analysis and condition monitoring, carried out by the same engineers who build our hardware and software."
         crumbs={[{ label: "Services" }]}
         photo={photos.engineersSite}
-        facts={[["FEA", "structural, thermal and fatigue"], ["CFD", "airflow, pressure and heat"], ["Rotordynamics", "critical speeds and stability"], ["Monitoring", "vibration, current and temperature"]]}
+        facts={[["FEA", "structural, thermal and fatigue"], ["CFD", "airflow, pressure and heat"], ["Vibration analysis", "critical speeds and stability"], ["Monitoring", "vibration, current and temperature"]]}
       />
       <Section>
         <div className="space-y-6">

@@ -55,7 +55,7 @@ export default function Twin() {
       <Section title="What it covers" split>
         <MediaFrame className="aspect-[16/9]" photo={media.pumpCfd} />
         <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-          {["Virtual system replication", "Rotordynamic analysis", "Vibration analysis", "Performance analytics", "Predictive diagnostics", "Operational optimisation"].map((i) => <Check key={i}>{i}</Check>)}
+          {["Virtual system replication", "Vibration analysis", "Performance analytics", "Predictive diagnostics", "Operational optimisation"].map((i) => <Check key={i}>{i}</Check>)}
         </ul>
       </Section>
       <CTA title="Discuss a digital twin for your asset" label="Request an Enquiry" href="/contact?type=Digital%20Twin" />

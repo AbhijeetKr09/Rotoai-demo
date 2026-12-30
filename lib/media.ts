@@ -55,7 +55,7 @@ export const caseStudyArt: Record<string, Photo> = {
   "needle-tissue-interaction": d("needle-tissue-interaction", "Finite-element model of a needle bending under load"),
   "rotating-components-optimisation": d("rotating-components-optimisation", "Finite-element model of a cupwheel on a flat workpiece"),
   "hvac-airflow-simulation": d("hvac-airflow-simulation", "CFD result on the fan and housing of a split air conditioner indoor unit"),
-  "pump-vibration-analysis": d("pump-vibration-analysis", "Rotordynamic model of a pump shaft with discs and two bearings"),
+  "pump-vibration-analysis": d("pump-vibration-analysis", "Vibration model of a pump shaft with discs and two bearings"),
 };
 
 /** Second image on a case study page. */
@@ -68,7 +68,7 @@ export const caseStudyExtraArt: Record<string, Photo> = {
 export const servicePhotos: Record<string, Photo> = {
   "predictive-maintenance": media.machines,
   "engineering-design-simulation": media.pumpCfd,
-  "rotordynamic-vibration-analysis": industryPhotos["Power Generation"],
+  "vibration-analysis": industryPhotos["Power Generation"],
 };
 
 export const productPhotos: Record<string, Photo> = {
