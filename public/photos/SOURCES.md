@@ -1,7 +1,7 @@
-# Placeholder photographs (temporary)
+# Stock photographs
 
 Generic stock photos from Unsplash (Unsplash License: free to use, no credit required).
-They are NOT RotoAI hardware or software. Replace with authentic RotoAI photographs.
+They are NOT RotoAI hardware, software or projects, so never caption them as RotoAI work.
 
 | File | Photo | Photographer | Page |
 |---|---|---|---|

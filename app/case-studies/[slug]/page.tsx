@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { AssetSlot, Check, CTA, PageHeader, Section } from "@/components/ui";
+import { MediaFrame, Check, CTA, PageHeader, Panel, ProjectCards, Section } from "@/components/ui";
+import Reveal from "@/components/Reveal";
 import { caseStudies } from "@/lib/content";
-import { caseStudyPhotos } from "@/lib/placeholders";
+import { caseStudyArt, caseStudyExtraArt } from "@/lib/media";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -20,6 +21,9 @@ export default async function CaseStudy({ params }: Props) {
   const { slug } = await params;
   const c = caseStudies.find((x) => x.slug === slug);
   if (!c) notFound();
+  const extra = caseStudyExtraArt[c.slug];
+  const at = caseStudies.indexOf(c);
+  const others = [1, 2, 3].map((n) => caseStudies[(at + n) % caseStudies.length].slug);
 
   const blocks: [string, string][] = [
     ["Project overview", c.overview],
@@ -29,33 +33,29 @@ export default async function CaseStudy({ params }: Props) {
 
   return (
     <>
-      <PageHeader eyebrow={`Case study · ${c.method}`} title={c.title} copy={c.focus} crumbs={[{ label: "Case Studies", href: "/case-studies" }, { label: c.title }]} photo={caseStudyPhotos[c.slug]} />
+      <PageHeader meta={`${c.method}, ${c.sector.toLowerCase()}${c.ongoing ? " (ongoing)" : ""}`} title={c.title} copy={c.focus} crumbs={[{ label: "Case Studies", href: "/case-studies" }, { label: c.title }]} photo={caseStudyArt[c.slug]} contain={!!c.imageNote} morph={`case-${c.slug}`} />
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-          <div className="space-y-8">
-            {blocks.map(([h, t]) => (
-              <div key={h}>
-                <h2 className="font-display text-xl font-bold text-navy-900">{h}</h2>
-                <p className="mt-2 text-navy-800/85">{t}</p>
-              </div>
-            ))}
-            <div>
-              <h2 className="font-display text-xl font-bold text-navy-900">Methodology</h2>
-              <ul className="mt-3 space-y-2">{c.methodology.map((m) => <Check key={m}>{m}</Check>)}</ul>
-            </div>
-            <div>
-              <h2 className="font-display text-xl font-bold text-navy-900">Key areas</h2>
-              <ul className="mt-3 space-y-2">{c.areas.map((m) => <Check key={m}>{m}</Check>)}</ul>
-            </div>
-            <div>
-              <h2 className="font-display text-xl font-bold text-navy-900">Key findings and outcome</h2>
-              <p className="mt-2 text-navy-800/85">{c.outcome}</p>
-            </div>
-          </div>
-          <div className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-            <AssetSlot className="aspect-[4/5]" photo={caseStudyPhotos[c.slug]} label="Project image" hint="" />
-          </div>
+        <div className="grid gap-5 lg:grid-cols-3">
+          {blocks.map(([h, t], i) => <Panel key={h} as="h2" title={h} delay={i} tone={i === 0 ? "sky" : "white"}>{t}</Panel>)}
         </div>
+        <div className="mt-5 grid gap-5 lg:grid-cols-12">
+          <Panel as="h2" from="left" title="How we approached it" tone="navy" className={`[--tick:var(--color-magenta-400)] ${extra ? "lg:col-span-7" : "lg:col-span-12"}`}>
+            <ul className="space-y-3">{c.methodology.map((m) => <Check key={m}>{m}</Check>)}</ul>
+          </Panel>
+          {extra && (
+            <Reveal from="right" className="lg:col-span-5">
+              <MediaFrame className="aspect-[4/3] rounded-2xl! lg:aspect-auto lg:h-full lg:min-h-80" photo={extra} />
+            </Reveal>
+          )}
+          <Panel as="h2" from="left" title="Key areas" className="lg:col-span-5">
+            <ul className="space-y-3">{c.areas.map((m) => <Check key={m}>{m}</Check>)}</ul>
+          </Panel>
+          <Panel as="h2" from="right" title={c.ongoing ? "Where it stands" : "What the study gives"} className="lg:col-span-7"><p className="text-lg">{c.outcome}</p></Panel>
+        </div>
+        <p className="mt-6 max-w-3xl text-sm text-navy-800/80">{c.imageNote ?? `${extra ? "Images from the RotoAI simulation models." : "Image from the RotoAI simulation model."} Client names and measured figures are not published.`}</p>
+      </Section>
+      <Section tone="mist" title="More projects">
+        <ProjectCards slugs={others} />
       </Section>
       <CTA title="Working on a similar problem?" label="Request an Enquiry" href={`/contact?type=Engineering%20Services&interest=${encodeURIComponent(c.title)}`} />
     </>

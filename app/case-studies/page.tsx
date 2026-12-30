@@ -1,24 +1,22 @@
 import type { Metadata } from "next";
 import { CTA, MediaCard, PageHeader, Section } from "@/components/ui";
 import { caseStudies } from "@/lib/content";
-import { caseStudyPhotos, photos } from "@/lib/placeholders";
+import { caseStudyArt, photos } from "@/lib/media";
 
 export const metadata: Metadata = {
   title: "Case Studies",
-  description: "Selected RotoAI engineering projects in FEA, CFD and rotordynamics.",
+  description: "Selected RotoAI engineering projects in condition monitoring, FEA, CFD and rotordynamics.",
 };
 
 export default function CaseStudies() {
   return (
     <>
-      <PageHeader eyebrow="Case studies" title="Selected engineering projects" copy="Simulation and vibration work on medical devices, cutting tools, air conditioners and pumps." crumbs={[{ label: "Case Studies" }]} photo={photos.factory} />
+      <PageHeader title="Selected engineering projects" copy="Monitoring, simulation and vibration work on pump lines, medical devices, cutting tools and air conditioners." crumbs={[{ label: "Case Studies" }]} photo={photos.factory} />
       <Section>
-        <div className="grid gap-6 md:grid-cols-2">
-          {caseStudies.map((c) => (
-            <MediaCard key={c.slug} as="h2" href={`/case-studies/${c.slug}`} photo={caseStudyPhotos[c.slug]} kicker={c.method} title={c.title} copy={c.focus} cta="Read the case study">
-              <ul className="mt-4 space-y-1.5 text-sm text-navy-800/70">
-                {c.areas.map((a) => <li key={a} className="border-l-2 border-navy-900/10 pl-3">{a}</li>)}
-              </ul>
+        <div className="grid gap-6 sm:grid-cols-2">
+          {caseStudies.map((c, i) => (
+            <MediaCard key={c.slug} as="h2" from={i === 0 ? "grow" : i % 2 ? "left" : "right"} href={`/case-studies/${c.slug}`} photo={caseStudyArt[c.slug]} morph={`case-${c.slug}`} kicker={`${c.method}, ${c.sector.toLowerCase()}`} title={c.title} copy={c.focus} cta="Read the case study" wide={i === 0}>
+              <p className="mt-4 text-sm leading-relaxed text-navy-800/75">{c.areas.join(", ")}</p>
             </MediaCard>
           ))}
         </div>

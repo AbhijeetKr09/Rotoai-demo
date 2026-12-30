@@ -2,132 +2,217 @@ import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/Container";
 import Button from "@/components/Button";
-import { CTA, Eyebrow, LogoList, MediaCard, PhotoTiles, Section } from "@/components/ui";
-import { benefits, caseStudies, industries, portfolio, workflow } from "@/lib/content";
-import { caseStudyPhotos, industryPhotos, media, photos } from "@/lib/placeholders";
+import ProjectRail from "@/components/ProjectRail";
+import Reveal from "@/components/Reveal";
+import { SectorExplorer } from "@/components/interactive";
+import { Check, CTA, LinkCue, LogoList, MediaCard, Panel, Section } from "@/components/ui";
+import { benefits, companyFacts, daqSignals, deployments, portfolio, services, visionCapabilities, workflow } from "@/lib/content";
+import { media, photos, type Photo } from "@/lib/media";
 
-/** Facts from the first-generation DAQ spec sheet (lib/content.ts). */
+/** Headline figures from daqSpecs in lib/content.ts. */
 const daqFacts = [
-  ["8", "simultaneous input channels"],
-  ["10 kS/s", "maximum acquisition rate"],
-  ["USB + Wi-Fi", "wired and wireless transfer"],
-  ["2 modes", "on-premise or connected deployment"],
+  ["8 channels", "sampled at the same time"],
+  ["10 kS/s", "on every channel"],
+  ["USB + Wi-Fi", "to a PC in the plant"],
+  ["No internet", "needed to run on site"],
+];
+
+const stage: { photo: Photo; fill: string; tick: string; points: string[]; link: [string, string]; contain?: boolean }[] = [
+  {
+    photo: media.machines,
+    fill: "bg-navy-900 text-white",
+    tick: "[--tick:var(--color-magenta-400)]",
+    points: daqSignals.map((s) => `${s.title}: ${s.copy.charAt(0).toLowerCase()}${s.copy.slice(1)}`),
+    link: ["Predictive maintenance", "/services/predictive-maintenance"],
+  },
+  {
+    photo: media.daq,
+    fill: "bg-skyblue-200 text-navy-950",
+    tick: "",
+    points: ["Up to 8 analogue sensors, ±10 V input", "Up to 10 kS/s on every channel", "Continuous and instantaneous modes", "OLED display for range, rate and buffer"],
+    link: ["See the RotoAI DAQ", "/products/daq"],
+  },
+  {
+    photo: media.visionAnalytics,
+    fill: "border border-navy-900/15 bg-white text-navy-900",
+    tick: "",
+    points: [...visionCapabilities[2].items.slice(0, 2), visionCapabilities[3].items[0], visionCapabilities[4].items[0]],
+    link: ["See RotoAI Vision", "/products/vision"],
+    contain: true,
+  },
+  {
+    photo: media.visionDashboard,
+    fill: "bg-magenta-800 text-white",
+    tick: "[--tick:#fff]",
+    points: [...visionCapabilities[1].items, visionCapabilities[5].items[0]],
+    link: ["Talk to an engineer", "/contact?type=Predictive%20Maintenance"],
+    contain: true,
+  },
 ];
 
 export default function Home() {
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-navy-950 text-white">
-        <Image src={photos.hero.src} alt="" fill priority sizes="100vw" className="-z-20 object-cover object-center" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-navy-950 via-navy-950/85 to-navy-950/30" />
-        <span className="absolute right-4 top-4 rounded-md bg-navy-950/85 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-white/85">
-          Placeholder photo
-        </span>
-        <Container className="flex min-h-[min(74svh,660px)] flex-col justify-center py-20 lg:py-28">
-          <Eyebrow dark>RotoAI Pvt. Ltd.</Eyebrow>
-          <h1 className="mt-5 max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
-            Physics-based AI for the machines your plant depends on
-          </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
-            We combine engineering simulation, our own DAQ hardware and monitoring software to help industrial teams catch faults early and build better products.
-          </p>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <Button href="/services" variant="primary" arrow>Our services</Button>
-            <Button href="/products" variant="outline" arrow>Our products</Button>
-            <Link href="/contact?type=Engineering%20Services" className="px-2 py-3 text-sm font-semibold text-white/80 underline-offset-4 hover:text-white hover:underline">
-              Talk to an engineer
-            </Link>
-          </div>
-        </Container>
-        <div className="border-t border-white/10 bg-navy-950/70">
-          <Container>
-            <p className="pt-5 font-mono text-[11px] uppercase tracking-wider text-white/50">RotoAI 8CH DAQ, first generation</p>
-            <dl className="grid grid-cols-2 gap-y-5 py-5 lg:grid-cols-4">
+      <div>
+        <section className="hero-pin bg-navy-950 text-white">
+          <Container className="hero-back flex flex-col justify-between gap-10 py-10 lg:h-[calc(100svh-4rem)] lg:max-h-[52rem] lg:min-h-[35rem] lg:py-8">
+            <div className="grid flex-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
+              <Reveal from="left" className="lg:col-span-6">
+                <h1 className="text-balance font-display text-[2.5rem] font-semibold leading-[1.03] tracking-tight sm:text-6xl xl:text-[3.9rem]">
+                  <span className="whitespace-nowrap">Physics-based</span> AI for the machines your plant depends on
+                </h1>
+                <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
+                  We combine engineering simulation, our own DAQ hardware and monitoring software to help industrial teams catch faults early and build better products.
+                </p>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  <Button href="/contact?type=Engineering%20Services">Talk to an engineer</Button>
+                  <Button href="/products" variant="light">See our products</Button>
+                </div>
+              </Reveal>
+              <div className="relative aspect-[6/5] lg:col-span-6 lg:aspect-auto lg:h-full lg:max-h-[31rem]">
+                <Reveal from="right" className="absolute inset-y-0 left-[14%] right-0">
+                  <div className="hero-slow relative h-full overflow-hidden rounded-3xl">
+                    <Image src={photos.hero.src} alt="" fill preload sizes="(min-width: 1024px) 45vw, 90vw" className="object-cover object-[70%_center]" />
+                  </div>
+                </Reveal>
+                <Reveal from="up" delay={3} className="absolute bottom-[6%] left-0 w-[58%]">
+                  <div className="hero-fast overflow-hidden rounded-2xl border-4 border-navy-950 bg-white shadow-card">
+                    <Image src={media.visionDashboard.src} alt={media.visionDashboard.alt} width={1920} height={1018} preload sizes="(min-width: 1024px) 26vw, 55vw" className="h-auto w-full" />
+                  </div>
+                </Reveal>
+                <Reveal from="right" delay={5} className="absolute right-[5%] top-[6%] w-[36%]">
+                  <div className="hero-fast overflow-hidden rounded-2xl border-4 border-navy-950 shadow-card">
+                    <Image src={media.daq.src} alt={media.daq.alt} width={994} height={573} sizes="(min-width: 1024px) 17vw, 35vw" className="h-auto w-full" />
+                  </div>
+                </Reveal>
+              </div>
+            </div>
+            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/15 lg:grid-cols-4">
               {daqFacts.map(([v, k]) => (
-                <div key={k} className="pr-4">
-                  <dt className="sr-only">{k}</dt>
-                  <dd className="font-display text-2xl font-bold sm:text-3xl">{v}</dd>
-                  <dd className="mt-1 text-sm text-white/60">{k}</dd>
+                <div key={v} className="bg-navy-900 px-5 py-4">
+                  <dt className="font-display text-lg font-semibold sm:text-xl">{v}</dt>
+                  <dd className="text-sm text-white/75">{k}</dd>
                 </div>
               ))}
             </dl>
           </Container>
-        </div>
-      </section>
+        </section>
 
-      <Section eyebrow="What we do" title="Two ways to work with us">
-        <div className="grid gap-6 md:grid-cols-2">
-          <MediaCard
-            href="/services"
-            photo={media.pumpCfd}
-            title="Engineering services"
-            copy="Simulation, design improvement, vibration analysis and predictive maintenance, carried out by engineers who also build the hardware and software."
-            cta="Explore services"
-            tall
-          />
-          <MediaCard
-            href="/products"
-            photo={media.visionDashboard}
-            title="Products and technology"
-            copy="The RotoAI 8-channel DAQ, RotoAI Vision monitoring software and digital twin technology, all designed and built in India."
-            cta="Explore products"
-            tall
-          />
+        <div className="relative z-10 rounded-t-3xl bg-white">
+          <Container className="py-16 lg:py-24">
+            <div className="mb-12 grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-8">
+              <Reveal from="left" className="lg:col-span-6">
+                <h2 className="text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight text-navy-900 sm:text-4xl">Engineering, hardware and software from one team</h2>
+              </Reveal>
+              <Reveal from="right" className="lg:col-span-6">
+                <p className="text-lg leading-relaxed text-navy-800/80">The engineers who run your simulation also build the DAQ and the monitoring software. Take one part, or have it all set up together.</p>
+              </Reveal>
+            </div>
+            <div className="grid gap-5 lg:grid-cols-12">
+              <Reveal from="left" className="lg:col-span-7">
+                <div className="grid h-full overflow-hidden rounded-3xl bg-navy-900 text-white sm:grid-cols-2">
+                  <div className="flex flex-col p-7 sm:p-8">
+                    <h3 className="font-display text-2xl font-semibold">Engineering services</h3>
+                    <ul className="mt-6 flex-1 divide-y divide-white/15 border-y border-white/15">
+                      {services.map((s) => (
+                        <li key={s.slug}>
+                          <Link href={`/services/${s.slug}`} className="group block py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-magenta-400">
+                            <span className="block font-semibold transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-2">{s.title}</span>
+                            <span className="mt-1 block text-sm leading-relaxed text-white/75">{s.short}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                    <Link href="/services" className="mt-6 self-start py-1 font-semibold underline decoration-white/40 underline-offset-4 hover:decoration-white">All services</Link>
+                  </div>
+                  <div className="relative min-h-64 overflow-hidden">
+                    <Image src={media.indoorUnit.src} alt={media.indoorUnit.alt} fill sizes="(min-width: 1024px) 30vw, 100vw" className="object-cover object-left" />
+                  </div>
+                </div>
+              </Reveal>
+              <div className="lg:col-span-5">
+                <MediaCard from="right" delay={1} href="/products/daq" photo={media.daq} title="RotoAI 8CH DAQ" copy="Our own data acquisition unit. It sits next to the machine, samples up to eight sensors at once and timestamps every reading." cta="See the specification" />
+              </div>
+              <div className="lg:col-span-4"><MediaCard href="/products/vision" photo={media.visionDashboard} title="RotoAI Vision" copy="Live values, spectra, trends and fault alerts, on a layout of your own machine." cta="See the software" /></div>
+              <div className="lg:col-span-4"><MediaCard delay={1} href="/products/digital-twin" photo={media.twinPump} title="Digital twins" copy="A physics model of the machine, checked against how it actually runs." cta="How the twin works" /></div>
+              <div className="lg:col-span-4"><MediaCard delay={2} href="/products/setup" photo={media.testRig} title="Set up in your plant" copy="Sensors, DAQ and a laptop. We help with installation and the first recording." cta="See a local setup" /></div>
+            </div>
+          </Container>
         </div>
-      </Section>
+      </div>
 
-      <Section tone="navy" eyebrow="How it works" title="From machine to decision" intro="How a reading on the shop floor turns into a maintenance decision.">
-        <ol className="grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+      <Section tone="mist" title="From machine to decision" intro="How a reading on the shop floor turns into a maintenance decision, step by step.">
+        <ol className="pile space-y-5" style={{ "--n": workflow.length } as React.CSSProperties}>
           {workflow.map((w, i) => {
-            const ours = i === 1 || i === 2;
+            const s = stage[i];
             return (
-              <li key={w.step} className="flex flex-col bg-navy-950 p-7">
-                <span className={`font-mono text-sm ${ours ? "text-magenta-300" : "text-white/40"}`}>{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-8 font-display text-2xl font-bold">{w.step}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/65">{w.copy}</p>
-                {ours && <p className="mt-auto pt-6 text-xs font-semibold uppercase tracking-wider text-magenta-300">RotoAI</p>}
+              <li key={w.step} style={{ "--i": i } as React.CSSProperties}>
+                <div className={`grid overflow-hidden rounded-3xl shadow-card lg:grid-cols-12 ${s.fill}`}>
+                  <div className="flex flex-col p-7 sm:p-10 lg:col-span-5 lg:py-8">
+                    <h3 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">{w.step}</h3>
+                    <p className="mt-4 text-lg leading-relaxed">{w.copy}</p>
+                    <ul className={`mt-6 space-y-2.5 ${s.tick}`}>{s.points.map((x) => <Check key={x}>{x}</Check>)}</ul>
+                    <Link href={s.link[1]} className="mt-auto self-start pt-6 font-semibold underline decoration-current/40 underline-offset-4 hover:decoration-current">{s.link[0]}</Link>
+                  </div>
+                  <div className="relative aspect-[16/10] lg:col-span-7 lg:aspect-auto">
+                    <Image src={s.photo.src} alt={s.photo.alt} fill sizes="(min-width: 1024px) 58vw, 100vw" className={s.contain ? "object-cover object-left-top lg:rounded-tl-2xl" : "object-cover"} />
+                  </div>
+                </div>
               </li>
             );
           })}
         </ol>
       </Section>
 
-      <Section eyebrow="Why it matters" title="What changes for your team">
-        <div className="grid items-center gap-12 lg:grid-cols-2">
-          <figure className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-navy-100 lg:order-last">
-            <Image src={media.visionAnnotated.src} alt={media.visionAnnotated.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-left-top" />
-          </figure>
-          <ol className="divide-y divide-navy-900/10">
+      <Section title="Why we start with physics" intro="A machine-learning model is only as good as the data behind it. We pair it with physics-based models and our own measurements, so every result can be traced back to how the machine works.">
+        <div className="grid gap-5 lg:grid-cols-12">
+          <Reveal from="left" as="figure" className="lg:col-span-5">
+            <div className="flex h-full flex-col overflow-hidden rounded-3xl bg-navy-900 text-white">
+              <div className="relative min-h-56 flex-1"><Image src={media.testRig.src} alt={media.testRig.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" /></div>
+              <figcaption className="p-6 leading-relaxed text-white/85">Our in-house motor and bearing setup, where we test the DAQ and RotoAI Vision.</figcaption>
+            </div>
+          </Reveal>
+          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
             {benefits.map((b, i) => (
-              <li key={b.title} className="grid grid-cols-[3rem_1fr] gap-4 py-7 first:pt-0 last:pb-0">
-                <span className="font-mono text-sm text-magenta-700">{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <h3 className="font-display text-xl font-bold text-navy-900">{b.title}</h3>
-                  <p className="mt-2 text-navy-800/75">{b.copy}</p>
-                </div>
-              </li>
+              <Panel key={b.title} title={b.title} from="right" delay={i} tone={i === 0 ? "sky" : "white"} className={i === 0 ? "sm:col-span-2" : ""}>{b.copy}</Panel>
             ))}
-          </ol>
+            <Reveal from="right" delay={3} className="sm:col-span-2">
+              <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-navy-900/15 sm:grid-cols-4">
+                {companyFacts.map(([v, k]) => (
+                  <div key={k} className="flex flex-col-reverse justify-end bg-mist-100 p-5">
+                    <dt className="mt-1 text-sm text-navy-800/80">{k}</dt>
+                    <dd className="font-display text-xl font-semibold text-navy-900">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
+          </div>
         </div>
       </Section>
 
-      <Section tone="mist" eyebrow="Industries" title="Where our work is used">
-        <PhotoTiles items={industries.map((i) => ({ label: i, photo: industryPhotos[i] }))} />
+      <ProjectRail title="Selected projects" action={<Button href="/case-studies" variant="light">All case studies</Button>} />
+
+      <Section title="Sectors we serve" intro="The same physics applies wherever a shaft turns, a structure carries load or air has to move.">
+        <Reveal from="grow"><SectorExplorer /></Reveal>
       </Section>
 
-      <Section
-        eyebrow="Featured projects"
-        title="Selected projects"
-        action={<Button href="/case-studies" variant="outlineDark" arrow>All case studies</Button>}
-      >
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {caseStudies.map((c) => (
-            <MediaCard key={c.slug} href={`/case-studies/${c.slug}`} photo={caseStudyPhotos[c.slug]} kicker={c.method} title={c.title} cta="Read case study" />
+      <Section tone="mist" title="Keep the data in the plant, or see it from anywhere" intro="Both options use the same DAQ. The choice changes how data travels and who can see it.">
+        <div className="grid gap-5 lg:grid-cols-2">
+          {deployments.map((d, i) => (
+            <Reveal key={d.id} from={i ? "right" : "left"}>
+              <Link href="/products/deployment" className={`lift group flex h-full flex-col rounded-3xl p-7 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-magenta-600 sm:p-10 ${i ? "bg-navy-900 text-white [--tick:var(--color-magenta-400)]" : "border border-navy-900/15 bg-white text-navy-900"}`}>
+                <p className="font-medium opacity-80">{d.label}</p>
+                <h3 className="mt-2 font-display text-2xl font-semibold leading-tight sm:text-3xl">{d.headline}</h3>
+                <p className="mt-4 leading-relaxed opacity-90">{d.chain.join(" → ")}</p>
+                <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">{d.points.slice(0, 6).map((p) => <Check key={p}>{p}</Check>)}</ul>
+                <span className="mt-auto pt-8">{i ? <span className="font-semibold underline decoration-white/40 underline-offset-4 group-hover:decoration-white">Compare the two</span> : <LinkCue>Compare the two</LinkCue>}</span>
+              </Link>
+            </Reveal>
           ))}
         </div>
       </Section>
 
-      <Section tone="mist" eyebrow="Supported by" title="Institutions and programmes behind RotoAI" intro="RotoAI works out of the Research and Innovation Park at IIT Delhi, with support from these institutions and programmes.">
+      <Section title="Institutions and programmes behind RotoAI" intro="RotoAI works out of the Research and Innovation Park at IIT Delhi, with support from these institutions and programmes.">
         <LogoList items={[...portfolio.institutional, ...portfolio.ecosystem]} />
       </Section>
 

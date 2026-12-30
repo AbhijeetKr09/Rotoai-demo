@@ -48,9 +48,9 @@ function Status({ state, message, doneTitle, doneCopy, onReset }: { state: State
   if (state === "done")
     return (
       <div role="status" className="rounded-xl border border-navy-900/15 bg-white p-8">
-        <h2 className="font-display text-2xl font-bold text-navy-900">{doneTitle}</h2>
+        <h2 className="font-display text-2xl font-semibold text-navy-900">{doneTitle}</h2>
         <p className="mt-3 text-navy-800/80">{doneCopy}</p>
-        <button onClick={onReset} className="mt-6 rounded-full border border-navy-900/20 px-4 py-2 text-sm font-semibold text-navy-900">Send another</button>
+        <button onClick={onReset} className="mt-6 rounded-xl border border-navy-900/20 px-4 py-2 text-sm font-semibold text-navy-900">Send another</button>
       </div>
     );
   if (state === "error" && message)
@@ -103,7 +103,7 @@ export function EnquiryForm({ defaults }: { defaults: { type?: string; interest?
           <label>Leave blank<input name="website" tabIndex={-1} autoComplete="off" /></label>
         </div>
       </div>
-      <button type="submit" disabled={f.state === "sending"} className="mt-6 w-full rounded-full bg-magenta-600 px-6 py-3.5 text-sm font-semibold text-white hover:bg-magenta-700 disabled:opacity-60 sm:w-auto">
+      <button type="submit" disabled={f.state === "sending"} className="mt-6 w-full rounded-xl bg-magenta-600 px-6 py-3.5 text-sm font-semibold text-white hover:bg-magenta-700 disabled:opacity-60 sm:w-auto">
         {f.state === "sending" ? "Sending…" : "Send enquiry"}
       </button>
     </form>
@@ -142,7 +142,7 @@ export function FeedbackForm() {
           <label>Leave blank<input name="website" tabIndex={-1} autoComplete="off" /></label>
         </div>
       </div>
-      <button type="submit" disabled={f.state === "sending"} className="mt-6 w-full rounded-full bg-magenta-600 px-6 py-3.5 text-sm font-semibold text-white hover:bg-magenta-700 disabled:opacity-60 sm:w-auto">
+      <button type="submit" disabled={f.state === "sending"} className="mt-6 w-full rounded-xl bg-magenta-600 px-6 py-3.5 text-sm font-semibold text-white hover:bg-magenta-700 disabled:opacity-60 sm:w-auto">
         {f.state === "sending" ? "Sending…" : "Send feedback"}
       </button>
     </form>

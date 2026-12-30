@@ -1,6 +1,5 @@
 /**
  * Central site configuration.
- * CONFIRM BEFORE LAUNCH: contact details differ between supplied materials.
  * Everything that appears on the site reads from here.
  */
 export const site = {
@@ -9,12 +8,13 @@ export const site = {
   url: "https://rotoai.in",
   tagline: "Physics-based AI and engineering simulation for industrial machines",
   contact: {
-    // From the 2026 RotoAI brochure.
+    // From the 2026 RotoAI brochure and visiting card.
     email: "admin@rotoai.in",
     phone: "+91 88103 16130",
     phoneHref: "tel:+918810316130",
     address: "2-B-5D, R&I Park, IIT Delhi, New Delhi 110016",
     mapUrl: "https://maps.app.goo.gl/spRhi7925bzZL8zm9",
+    linkedin: "https://www.linkedin.com/company/rotoai/",
   },
   // Final product name confirmed as RotoAI Vision. The legacy site called
   // predictive maintenance "RotoAlert". Change here only.

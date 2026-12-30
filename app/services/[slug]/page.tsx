@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { AssetSlot, Check, CTA, PageHeader, Section } from "@/components/ui";
-import { services } from "@/lib/content";
-import { servicePhotos } from "@/lib/placeholders";
+import { Check, CTA, MediaCard, PageHeader, Panel, ProjectCards, Section } from "@/components/ui";
+import { serviceProjects, services } from "@/lib/content";
+import { productPhotos, servicePhotos } from "@/lib/media";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,23 +23,24 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <>
-      <PageHeader eyebrow="Service" title={s.title} copy={s.intro} crumbs={[{ label: "Services", href: "/services" }, { label: s.title }]} photo={servicePhotos[s.slug]} />
+      <PageHeader title={s.title} copy={s.intro} crumbs={[{ label: "Services", href: "/services" }, { label: s.title }]} photo={servicePhotos[s.slug]} morph={`service-${s.slug}`} />
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-          <div className="space-y-10">
-            {s.groups.map((g) => (
-              <div key={g.heading}>
-                <h2 className="font-display text-xl font-bold text-navy-900">{g.heading}</h2>
-                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                  {g.items.map((i) => <Check key={i}>{i}</Check>)}
-                </ul>
-              </div>
-            ))}
-            {s.note && <p className="rounded-xl border border-navy-900/15 bg-mist-100 p-4 text-sm text-navy-800/80">{s.note}</p>}
-          </div>
-          <div className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-            <AssetSlot className="aspect-[4/5]" photo={servicePhotos[s.slug]} label="Project visual for this service" hint="" />
-          </div>
+        <div className={`grid gap-5 ${s.groups.length > 1 ? "lg:grid-cols-2" : ""}`}>
+          {s.groups.map((g, i) => (
+            <Panel key={g.heading} as="h2" title={g.heading} delay={i % 2} tone={i === 0 ? "sky" : "white"}>
+              <ul className={`mt-1 grid gap-3 sm:grid-cols-2 ${s.groups.length > 1 ? "" : "lg:grid-cols-3"}`}>{g.items.map((x) => <Check key={x}>{x}</Check>)}</ul>
+            </Panel>
+          ))}
+        </div>
+        {s.note && <p className="mt-8 max-w-2xl text-navy-800/80">{s.note}</p>}
+      </Section>
+      <Section tone="mist" title="Related projects">
+        <ProjectCards slugs={serviceProjects[s.slug]} />
+      </Section>
+      <Section title="The tools behind it" intro="We measure and analyse with hardware and software we build ourselves.">
+        <div className="grid gap-5 sm:grid-cols-2">
+          <MediaCard from="left" href="/products/daq" photo={productPhotos.daq} title="RotoAI 8CH DAQ" copy="Eight channels at once, up to 10 kS/s on each, over USB or Wi-Fi." cta="See the DAQ" />
+          <MediaCard from="right" href="/products/vision" photo={productPhotos.vision} title="RotoAI Vision" copy="Live values, spectra, bearing-fault markers and PDF reports." cta="See the software" />
         </div>
       </Section>
       <CTA

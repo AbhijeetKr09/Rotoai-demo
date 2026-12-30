@@ -31,6 +31,11 @@ export default function Footer() {
                 {site.contact.phone}
               </a>
             </p>
+            <p>
+              <a href={site.contact.linkedin} target="_blank" rel="noreferrer" className="hover:text-white">
+                LinkedIn
+              </a>
+            </p>
           </address>
         </div>
         <nav aria-label="Services">
@@ -66,7 +71,7 @@ export default function Footer() {
       </Container>
       <div className="border-t border-white/10">
         <Container className="py-5 text-xs text-white/50">
-          © {new Date().getFullYear()} {site.name}. All rights reserved.
+          © {new Date().getFullYear()} {site.name} All rights reserved.
         </Container>
       </div>
     </footer>
